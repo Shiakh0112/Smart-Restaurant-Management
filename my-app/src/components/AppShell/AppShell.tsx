@@ -2,6 +2,8 @@
 
 // RESPONSIBILITY: Composes the full app shell — header + sidebar + main content.
 // Owns sidebar state via useAppShellSidebar hook. Runs seed data initializer once on mount.
+// For standalone routes like /customer, shell UI is hidden but component stays mounted
+// so state (sidebar collapsed/expanded) is never lost on navigation.
 // DATA FLOW: initializeLocalStorageSeeds → useAppShellSidebar → AppShellHeader + AppShellSidebar → main content
 
 import { useEffect } from "react";

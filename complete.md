@@ -327,3 +327,96 @@ WaiterVoidRequestModal.tsx:
 - Loader2 animate-spin spinner while submitting
 - Form resets on every open (useEffect on isOpen + target)
 - Escape key closes, z-50 layering
+
+===============================================================================
+PHASE 7 — MODULE E: CUSTOMER QR VIEW                    STATUS: [x] COMPLETE
+===============================================================================
+
+## Feature 24: Customer QR Self-Ordering + Live Status + Feedback
+FILES:
+  my-app/src/app/customer/page.tsx
+  my-app/src/components/Customer/CustomerTypes.ts
+  my-app/src/hooks/useCustomerOrder.ts
+  my-app/src/components/Customer/CustomerMenuBrowser.tsx
+  my-app/src/components/Customer/CustomerCartDrawer.tsx
+  my-app/src/components/Customer/CustomerOrderStatus.tsx
+  my-app/src/components/Customer/CustomerFeedbackForm.tsx
+STATUS: DONE ✅ (Structure.txt fully compliant)
+
+Structure.txt rules applied:
+- Rule 1: MenuBrowser, CartDrawer, OrderStatus, FeedbackForm alag files — micro-modularization
+- Rule 2: Customer* prefix — har file mein
+- Rule 6: useCustomerOrder hook mein saari logic — zero business logic in JSX
+- Rule 7: CustomerTypes.ts mein saare types isolated
+- Rule 27: No any — all types strict
+- Rule 35: No magic strings — STATUS_POLL_INTERVAL_MS, STATUS_ACTIVE, STATUS_OCCUPIED,
+  KOT_STATUS_PENDING, STATION_KITCHEN, STATION_BAR, STATION_BAKERY,
+  DIETARY_TABS, STAR_COUNT, MAX_COMMENT_LEN, READY_CHECK_INTERVAL_MS all as constants
+- Rule 38: RESPONSIBILITY + DATA FLOW at top of every file
+- Rule 46: No console.log anywhere
+- Rule 53: No ternary hell — early returns, separate render functions
+- Rule 54: onX props (onAddToCart, onOpenCart, onClose, onPlaceOrder, onSubmit), handleX handlers
+- Rule 55: useEffect dependency array comments on every effect
+- Rule 57: key={item.id}, key={tab.value}, key={step.phase} — stable IDs, never index
+- Rule 61: No direct localStorage — useLocalStorage hook only
+- Rule 68: Mobile-first — base classes target mobile, no sidebar/header
+
+CustomerTypes.ts:
+- CustomerDietaryFilter: 'ALL' | 'VEG' | 'NON_VEG' | 'JAIN'
+- CustomerPageView: 'MENU' | 'ORDER_STATUS' | 'FEEDBACK' | 'THANK_YOU'
+- CustomerOrderPhase: 'RECEIVED' | 'COOKING' | 'READY' | 'COMPLETED'
+- CustomerCartItem interface: { itemId, name, qty, unitPrice, notes }
+- All component prop interfaces + UseCustomerOrderReturn
+
+useCustomerOrder.ts — hook internals:
+- readTableParam() — reads ?table= from URL, SSR safe
+- generateId(prefix) — unique ID generator for orders/kots/feedbacks
+- deriveOrderPhase(order) — RECEIVED/COOKING/READY from KOT item statuses
+- addToCart(itemId) — increments qty if exists, creates new entry otherwise
+- updateQty(itemId, delta) — +1/-1, auto-removes at qty 0
+- updateNotes(itemId, notes) — per-item notes update
+- removeFromCart(itemId) — removes by itemId
+- submitOrder() — groups cart by station → builds KOTs → writes AppOrder →
+  sets table OCCUPIED → advances to ORDER_STATUS view
+- submitFeedback(rating, comment) — writes AppFeedback → advances to THANK_YOU
+- handleComplete() — advances ORDER_STATUS → FEEDBACK
+- Live polling useEffect — 5s interval, checks deriveOrderPhase on activeOrder
+
+customer/page.tsx:
+- "use client", standalone (no AppShell)
+- isMounted hydration guard → spinner
+- No tableNumber → NoTableScreen
+- pageView routing: MENU → ORDER_STATUS → FEEDBACK → THANK_YOU
+- isCartOpen local state for CartDrawer toggle
+
+CustomerMenuBrowser.tsx:
+- Sticky top bar: restaurant name + cart button (with badge count)
+- Search input (controlled)
+- Dietary filter tabs: All | Veg | Non-Veg | Jain (pill buttons)
+- isNonVeg() / isJainSafe() — keyword-based dietary classification
+- Chef's Specials section at top (Star icon, warning color)
+- Category sections via Map<string, AppMenuItem[]>
+- MenuItemCard: veg/non-veg dot indicator, Special badge, Add/Added button
+- Floating "View Cart" button at bottom when cart has items
+
+CustomerCartDrawer.tsx:
+- Fixed bottom sheet (rounded-t-2xl), z-50, backdrop z-40
+- Body scroll lock on open (useEffect)
+- Escape key closes (useEffect)
+- CartLineItem: qty +/- controls (Trash2 at qty=1), notes input, line total
+- Footer: subtotal + "Place Order · ₹X" button (pessimistic UI)
+
+CustomerOrderStatus.tsx:
+- 3-step progress: Received → Cooking → Ready
+- StepIndicator: done=success, active=primary+animate-pulse, pending=disabled
+- Connector lines between steps (success color when passed)
+- derivePhase() — same logic as hook, pure function
+- Auto-advance to FEEDBACK after 5s when READY (setTimeout)
+- Order summary from KOT items
+
+CustomerFeedbackForm.tsx:
+- StarRating sub-component: hover + tap to select, scale animations
+- RATING_LABELS map: 1=Poor → 5=Excellent!
+- Comment textarea (max 300 chars, char counter)
+- Submit disabled until rating >= 1
+- Pessimistic UI — Loader2 spinner while submitting

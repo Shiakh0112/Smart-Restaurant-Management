@@ -28,7 +28,7 @@ const NC_ADMIN_PIN = "1234" as const; // In production: verify against stored PI
 
 const DiscountSchema = z.object({
   type:     z.enum(["PERCENT", "FLAT", "NC"]),
-  value:    z.coerce.number().min(0.01, "Enter a valid amount"),
+  value:    z.number().min(0.01, "Enter a valid amount"),
   reason:   z.string().min(3, "Reason required (min 3 chars)"),
   adminPin: z.string(),
 }).superRefine((data, ctx) => {
@@ -42,6 +42,7 @@ const DiscountSchema = z.object({
 });
 
 type DiscountFormValues = z.infer<typeof DiscountSchema>;
+type DiscountFormInput  = DiscountFormValues;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -154,7 +155,7 @@ export function BillingDiscountPanel({
           type="number"
           step="0.01"
           min="0"
-          {...register("value")}
+          {...register("value", { valueAsNumber: true })}
           placeholder={selectedType === "PERCENT" ? "e.g. 10" : "e.g. 50"}
           className={[
             "w-full rounded-md border bg-input px-3 py-2 text-[14px] text-text-primary",

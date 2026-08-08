@@ -18,9 +18,11 @@ import type { KitchenWasteLogModalProps, WasteLogFormValues } from "@/components
 
 const WasteLogSchema = z.object({
   ingredientId: z.string().min(1, "Select an ingredient"),
-  qty:          z.coerce.number().min(0.1, "Qty must be greater than 0"),
+  qty:          z.number().min(0.1, "Qty must be greater than 0"),
   reason:       z.string().min(5, "Reason must be at least 5 characters"),
 });
+
+// WasteLogFormValues imported from KitchenTypes — must match schema output
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -145,7 +147,7 @@ export function KitchenWasteLogModal({ isOpen, onClose }: KitchenWasteLogModalPr
                 type="number"
                 step="0.1"
                 min="0.1"
-                {...register("qty")}
+                {...register("qty", { valueAsNumber: true })}
                 placeholder="0"
                 className={[
                   "w-full rounded-md border bg-input px-3 py-2",

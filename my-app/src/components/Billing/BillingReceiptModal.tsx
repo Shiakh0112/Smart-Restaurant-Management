@@ -116,7 +116,7 @@ export function BillingReceiptModal({
       >
         {/* Modal card — stop propagation so inner clicks don't close */}
         <div
-          className="relative flex w-full max-w-sm flex-col gap-0 rounded-2xl bg-surface shadow-2xl"
+          className="relative flex w-full max-w-sm flex-col gap-0 rounded-2xl bg-card border border-border shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header — hidden on print */}

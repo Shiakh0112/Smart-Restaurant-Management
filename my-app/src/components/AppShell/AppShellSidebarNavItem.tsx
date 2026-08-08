@@ -35,6 +35,8 @@ export function AppShellSidebarNavItem({
     <Link
       href={item.href}
       onClick={onClick}
+      target={item.openInNew ? "_blank" : undefined}
+      rel={item.openInNew ? "noopener noreferrer" : undefined}
       title={isCollapsed ? item.label : undefined}
       aria-label={item.label}
       className={[

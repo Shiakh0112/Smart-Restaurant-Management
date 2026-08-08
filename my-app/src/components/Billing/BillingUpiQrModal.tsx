@@ -17,7 +17,7 @@ const UPI_PA          = "restaurant@upi"  as const; // Merchant UPI ID
 const UPI_MERCHANT    = "Smart POS 360"   as const;
 const QR_CANVAS_SIZE  = 200               as const; // px
 const QR_MODULE_COUNT = 25                as const; // grid cells
-const QR_MODULE_SIZE  = Math.floor(QR_CANVAS_SIZE / QR_MODULE_COUNT) as const;
+const QR_MODULE_SIZE  = Math.floor(QR_CANVAS_SIZE / QR_MODULE_COUNT);
 
 // ─── Pure Helpers ─────────────────────────────────────────────────────────────
 

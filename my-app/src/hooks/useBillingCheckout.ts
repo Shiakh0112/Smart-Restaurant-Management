@@ -151,6 +151,10 @@ export function useBillingCheckout(): UseBillingCheckoutReturn {
   const processCheckout = useCallback(
     async (payload: BillingCheckoutPayload): Promise<boolean> => {
       if (isProcessing) return false;
+      if (!payload.orderId || !payload.tableNumber) {
+        console.warn("[useBillingCheckout] orderId or tableNumber missing — aborting checkout");
+        return false;
+      }
       setIsProcessing(true);
 
       const saleId    = `sale-${Date.now()}`;

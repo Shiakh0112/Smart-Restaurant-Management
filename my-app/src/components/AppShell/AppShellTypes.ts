@@ -5,10 +5,11 @@
 // ─── Nav Item Types ───────────────────────────────────────────────────────────
 
 export interface AppShellNavItem {
-  id: string;
-  label: string;
-  href: string;
-  iconName: string; // lucide-react icon name string
+  id:          string;
+  label:       string;
+  href:        string;
+  iconName:    string; // lucide-react icon name string
+  openInNew?:  boolean; // true = opens in new tab (e.g. Customer QR standalone page)
 }
 
 export interface AppShellNavGroup {

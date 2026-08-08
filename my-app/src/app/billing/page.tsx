@@ -125,6 +125,7 @@ export default function BillingPage() {
   ]);
 
   function handleProceedToPayment() {
+    if (!selectedOrderId || !selectedTableNumber) return;
     if (singleMethod === "UPI" && paymentMode === "SINGLE") {
       setIsUpiQrOpen(true);
       return;
