@@ -32,7 +32,7 @@ export default function RootLayout({
       suppressHydrationWarning
       style={{ colorScheme: "dark" }}
     >
-      <body className="min-h-screen bg-page text-text-primary antialiased">
+      <body className="min-h-screen bg-page text-text-primary antialiased" suppressHydrationWarning>
         <AppShellThemeProvider>
           <AppShell>{children}</AppShell>
         </AppShellThemeProvider>
